@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.First}}.x.x.x - Every IPv4 Address</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Every IPv4 Address</h1>
+        <p class="subtitle">All 4,294,967,296 of them.</p>
+        <div class="search-container">
+            <input type="text" id="search" placeholder="Search for an IP (e.g., 192.168.1.1)" autocomplete="off">
+            <div id="search-result"></div>
+        </div>
+    </header>
+
+    <div class="content">
+        <a class="back-link" href="/">← Back to all octets</a>
+        <div class="page-title">{{.First}}.x.x.x — 16,777,216 addresses</div>
+
+        {{range .Groups}}
+        <div class="group" id="group-{{.First}}-{{.Second}}" data-first="{{.First}}" data-second="{{.Second}}">
+            <div class="group-header">
+                <span>{{.First}}.{{.Second}}.x.x <span class="dim">— 65,536 addresses</span></span>
+                <span class="arrow">▶</span>
+            </div>
+            <div class="group-content" id="content-{{.First}}-{{.Second}}"></div>
+        </div>
+        {{end}}
+    </div>
+
+    <footer>
+        <p>Inspired by <a href="https://everyuuid.com/">everyuuid.com</a></p>
+    </footer>
+
+    {{if .TargetIP}}
+    <script>
+        window.targetIP = {
+            first: {{.First}},
+            second: {{.TargetSecond}},
+            third: {{.TargetThird}},
+            fourth: {{.TargetFourth}},
+            full: "{{.TargetIP}}"
+        };
+    </script>
+    {{end}}
+    <script src="/static/app.js"></script>
+</body>
+</html>
